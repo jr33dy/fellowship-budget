@@ -3,6 +3,7 @@
   "short_name": "Fellowship",
   "start_url": "./index.html",
   "scope": "./",
+  "id": "/fellowship-budget/",
   "display": "standalone",
   "background_color": "#ede4cc",
   "theme_color": "#1f361a",

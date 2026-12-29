@@ -9,20 +9,20 @@ let state = {
     isAmbushed: localStorage.getItem('isAmbushed') === 'true',
     activeTab: 'common',
     treats: JSON.parse(localStorage.getItem('treats')) || {
-        common: [{ id: 1, name: "☕ Fancy Tavern Coffee / Ale" }, { id: 2, name: "🍪 Shire Bakery Sweet" }],
-        rare: [{ id: 3, name: "🍕 Takeaway Pizza Night" }, { id: 4, name: "🎬 Cinema Ticket" }],
-        epic: [{ id: 5, name: "🎁 Treat of Choice (£25 value)" }],
-        legendary: [{ id: 6, name: "👑 Epic Celebration Feast / Big Wishlist Item" }]
+        common: [{ id: 1, name: "â˜• Fancy Tavern Coffee / Ale" }, { id: 2, name: "ðŸª Shire Bakery Sweet" }],
+        rare: [{ id: 3, name: "ðŸ• Takeaway Pizza Night" }, { id: 4, name: "ðŸŽ¬ Cinema Ticket" }],
+        epic: [{ id: 5, name: "ðŸŽ Treat of Choice (Â£25 value)" }],
+        legendary: [{ id: 6, name: "ðŸ‘‘ Epic Celebration Feast / Big Wishlist Item" }]
     }
 };
 
 function getDailyLimit() { return parseFloat((state.monthlyBudget / 30).toFixed(2)); }
 
 const weekThemes = {
-    1: { name: "The Shire ➔ Bree", tavern: "🍻 The Prancing Pony", desc: "Roll 2 Dice at Bree for 10 Coins" },
-    2: { name: "Bree ➔ Rivendell", tavern: "🏡 The Last Homely House", desc: "Roll 2 Dice at Rivendell for 10 Coins" },
-    3: { name: "Rivendell ➔ Moria", tavern: "⚒️ The Dwarrowdelf Tavern", desc: "Roll 2 Dice in Moria for 10 Coins" },
-    4: { name: "Moria ➔ Gondor / Mount Doom", tavern: "🔥 Mount Doom / Gondor", desc: "Month-End Grand Roll! (3 Dice, 30 Coins)" }
+    1: { name: "The Shire âž” Bree", tavern: "ðŸ» The Prancing Pony", desc: "Roll 2 Dice at Bree for 10 Coins" },
+    2: { name: "Bree âž” Rivendell", tavern: "ðŸ¡ The Last Homely House", desc: "Roll 2 Dice at Rivendell for 10 Coins" },
+    3: { name: "Rivendell âž” Moria", tavern: "âš’ï¸ The Dwarrowdelf Tavern", desc: "Roll 2 Dice in Moria for 10 Coins" },
+    4: { name: "Moria âž” Gondor / Mount Doom", tavern: "ðŸ”¥ Mount Doom / Gondor", desc: "Month-End Grand Roll! (3 Dice, 30 Coins)" }
 };
 
 const locationBadge = document.getElementById('location-badge');
@@ -76,27 +76,27 @@ function renderMap() {
 function updateUI() {
     const dailyLimit = getDailyLimit();
     monthlyBudgetInput.value = state.monthlyBudget;
-    dailyLimitDisplay.innerText = `£${dailyLimit.toFixed(2)}`;
-    budgetTodayEl.innerText = `£${dailyLimit.toFixed(2)}`;
-    monthSpentDisplay.innerText = `£${state.monthSpent.toFixed(2)}`;
+    dailyLimitDisplay.innerText = `Â£${dailyLimit.toFixed(2)}`;
+    budgetTodayEl.innerText = `Â£${dailyLimit.toFixed(2)}`;
+    monthSpentDisplay.innerText = `Â£${state.monthSpent.toFixed(2)}`;
     dayNumEl.innerText = state.day;
     weekLabel.innerText = `Week ${state.week}`;
     bankedCoinsEl.innerText = state.bankedCoins;
-    spentTodayEl.innerText = `£${state.spentToday.toFixed(2)}`;
-    dailyCoinsBadge.innerText = `${state.dailyCoins} 🪙 in Pouch`;
+    spentTodayEl.innerText = `Â£${state.spentToday.toFixed(2)}`;
+    dailyCoinsBadge.innerText = `${state.dailyCoins} ðŸª™ in Pouch`;
 
     const theme = weekThemes[state.week] || weekThemes[1];
-    locationBadge.innerText = `📍 ${theme.name}`;
+    locationBadge.innerText = `ðŸ“ ${theme.name}`;
     
     if (state.week === 4 && state.day === 7) {
-        tavernTitle.innerText = "🔥 Mount Doom (Month-End Game)";
+        tavernTitle.innerText = "ðŸ”¥ Mount Doom (Month-End Game)";
         tavernDesc.innerText = "The Final Quest! Spend 30 Coins for 3 Dice Month-End Roll.";
-        rollDiceBtn.innerText = "🎲 Roll at Mount Doom (Cost: 30 Coins)";
+        rollDiceBtn.innerText = "ðŸŽ² Roll at Mount Doom (Cost: 30 Coins)";
         die3.classList.remove('hidden');
     } else {
         tavernTitle.innerText = theme.tavern;
         tavernDesc.innerText = theme.desc;
-        rollDiceBtn.innerText = "🎲 Roll Dice (Cost: 10 Coins)";
+        rollDiceBtn.innerText = "ðŸŽ² Roll Dice (Cost: 10 Coins)";
         die3.classList.add('hidden');
     }
 
@@ -106,8 +106,8 @@ function updateUI() {
 
     if (state.isAmbushed) {
         progressFill.style.backgroundColor = "var(--crimson)";
-        questMessage.innerHTML = `⚠️ Orc Ambush! Budget broken. Daily coins lost!`;
-        dailyCoinsBadge.innerText = "0 🪙 (Ambushed)";
+        questMessage.innerHTML = `âš ï¸ Orc Ambush! Budget broken. Daily coins lost!`;
+        dailyCoinsBadge.innerText = "0 ðŸª™ (Ambushed)";
         logCard.style.borderColor = "var(--crimson)";
     } else {
         progressFill.style.backgroundColor = "var(--forest-green)";
@@ -125,7 +125,7 @@ setBudgetBtn.addEventListener('click', () => {
         state.monthlyBudget = val;
         saveState();
         updateUI();
-        showNotification(`Monthly budget updated to £${val}. Daily limit: £${getDailyLimit().toFixed(2)}.`, "camp");
+        showNotification(`Monthly budget updated to Â£${val}. Daily limit: Â£${getDailyLimit().toFixed(2)}.`, "camp");
     }
 });
 
@@ -151,7 +151,7 @@ document.getElementById('add-spend-btn').addEventListener('click', () => {
     if (state.isAmbushed) {
         state.spentToday += cost;
         state.monthSpent += cost;
-        showNotification(`Logged £${cost.toFixed(2)} (${what}). Day is already ambushed.`, "ambush");
+        showNotification(`Logged Â£${cost.toFixed(2)} (${what}). Day is already ambushed.`, "ambush");
     } else {
         state.spentToday += cost;
         state.monthSpent += cost;
@@ -160,9 +160,9 @@ document.getElementById('add-spend-btn').addEventListener('click', () => {
         if (state.spentToday > dailyLimit) {
             state.isAmbushed = true;
             state.dailyCoins = 0;
-            showNotification(`⚠️ ORC AMBUSH! Spent £${cost.toFixed(2)} on "${what}". Total £${state.spentToday.toFixed(2)} exceeds £${dailyLimit.toFixed(2)}! All coins lost today.`, "ambush");
+            showNotification(`âš ï¸ ORC AMBUSH! Spent Â£${cost.toFixed(2)} on "${what}". Total Â£${state.spentToday.toFixed(2)} exceeds Â£${dailyLimit.toFixed(2)}! All coins lost today.`, "ambush");
         } else {
-            showNotification(`Spent £${cost.toFixed(2)} on "${what}". 1 Coin lost. Remaining: £${(dailyLimit - state.spentToday).toFixed(2)}.`, "spent");
+            showNotification(`Spent Â£${cost.toFixed(2)} on "${what}". 1 Coin lost. Remaining: Â£${(dailyLimit - state.spentToday).toFixed(2)}.`, "spent");
         }
     }
 
@@ -182,7 +182,7 @@ document.getElementById('make-camp-btn').addEventListener('click', () => {
     } else {
         const banked = state.dailyCoins;
         state.bankedCoins += banked;
-        alert(`🏕️ Camp Secured! You safely banked ${banked} Silver Coins to your chest!`);
+        alert(`ðŸ•ï¸ Camp Secured! You safely banked ${banked} Silver Coins to your chest!`);
         state.day = state.day >= 7 ? 1 : state.day + 1;
         state.spentToday = 0;
         state.dailyCoins = 10;
@@ -191,7 +191,7 @@ document.getElementById('make-camp-btn').addEventListener('click', () => {
 
     if (state.day === 1) {
         state.week = state.week >= 4 ? 1 : state.week + 1;
-        alert(`🌍 Week Complete! Moving to Week ${state.week}: ${weekThemes[state.week].name}!`);
+        alert(`ðŸŒ Week Complete! Moving to Week ${state.week}: ${weekThemes[state.week].name}!`);
         if (state.week === 1) state.monthSpent = 0;
     }
 
@@ -200,7 +200,7 @@ document.getElementById('make-camp-btn').addEventListener('click', () => {
 });
 
 document.getElementById('undo-btn').addEventListener('click', () => {
-    if (confirm("Reset today's spending to £0?")) {
+    if (confirm("Reset today's spending to Â£0?")) {
         state.monthSpent = Math.max(0, state.monthSpent - state.spentToday);
         state.spentToday = 0;
         state.dailyCoins = 10;
@@ -220,17 +220,17 @@ rollDiceBtn.addEventListener('click', () => {
     }
 
     if (isMountDoom && state.monthSpent > state.monthlyBudget) {
-        alert("⚠️ You exceeded your monthly budget! Mount Doom is closed to overspenders.");
+        alert("âš ï¸ You exceeded your monthly budget! Mount Doom is closed to overspenders.");
         return;
     }
 
     state.bankedCoins -= cost;
     gameResult.classList.remove('hidden');
-    gameResult.innerHTML = "🎲 Rolling dice across the tavern floor...";
+    gameResult.innerHTML = "ðŸŽ² Rolling dice across the tavern floor...";
 
     const d1 = Math.floor(Math.random() * 6) + 1;
     const d2 = Math.floor(Math.random() * 6) + 1;
-    const diceGlyphs = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    const diceGlyphs = ["âš€", "âš", "âš‚", "âšƒ", "âš„", "âš…"];
 
     setTimeout(() => {
         die1.innerText = diceGlyphs[d1 - 1];
@@ -243,10 +243,10 @@ rollDiceBtn.addEventListener('click', () => {
             const matches = state.treats.legendary;
             const reward = matches.length > 0 ? matches[Math.floor(Math.random() * matches.length)].name : "Grand Reward of Choice!";
             gameResult.innerHTML = `
-                <div style="color: var(--ring-gold); font-weight: bold; font-size: 1.1rem;">🌋 MOUNT DOOM CONQUERED!</div>
+                <div style="color: var(--ring-gold); font-weight: bold; font-size: 1.1rem;">ðŸŒ‹ MOUNT DOOM CONQUERED!</div>
                 <div>Rolled: ${d1} + ${d2} + ${d3} = <strong>${total}</strong></div>
                 <div style="color: var(--forest-green); margin-top: 6px;">
-                    👑 You earned Legendary Spoils:<br>✨ <strong>${reward}</strong> ✨
+                    ðŸ‘‘ You earned Legendary Spoils:<br>âœ¨ <strong>${reward}</strong> âœ¨
                 </div>
             `;
         } else {
@@ -262,7 +262,7 @@ rollDiceBtn.addEventListener('click', () => {
             gameResult.innerHTML = `
                 <div>Rolled: ${d1} + ${d2} = <strong>${total}</strong></div>
                 <div style="color: var(--forest-green); margin-top: 6px;">
-                    🎉 Won a <strong>${tier.toUpperCase()}</strong> Treat:<br>✨ <strong>${reward}</strong> ✨
+                    ðŸŽ‰ Won a <strong>${tier.toUpperCase()}</strong> Treat:<br>âœ¨ <strong>${reward}</strong> âœ¨
                 </div>
             `;
         }
@@ -291,7 +291,7 @@ function renderTreats() {
     items.forEach(t => {
         const item = document.createElement('div');
         item.className = 'treat-item';
-        item.innerHTML = `<span>${t.name}</span><button class="delete-treat-btn" onclick="deleteTreat('${state.activeTab}', ${t.id})">×</button>`;
+        item.innerHTML = `<span>${t.name}</span><button class="delete-treat-btn" onclick="deleteTreat('${state.activeTab}', ${t.id})">Ã—</button>`;
         list.appendChild(item);
     });
 }
@@ -334,4 +334,11 @@ document.getElementById('force-next-week').addEventListener('click', () => {
 });
 
 updateUI();
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('SW Registered!', reg))
+            .catch(err => console.error('SW Failed!', err));
+    });
+}
