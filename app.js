@@ -334,3 +334,4 @@ document.getElementById('force-next-week').addEventListener('click', () => {
 });
 
 updateUI();
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
