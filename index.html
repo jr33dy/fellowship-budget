@@ -11,11 +11,9 @@
 </head>
 <body>
     <div class="app-container">
-        <!-- Top Status Bar & Wax Seal -->
+        <!-- Top Header & Wax Seal -->
         <header class="quest-header">
-            <div class="seal-container">
-                <div class="wax-seal">💍</div>
-            </div>
+            <div class="seal-container"><div class="wax-seal">💍</div></div>
             <div class="header-content">
                 <h1 class="app-title">THE FELLOWSHIP BUDGET</h1>
                 <div class="header-meta">
@@ -32,66 +30,25 @@
             </div>
         </header>
 
-        <!-- Notification Banner -->
         <div id="notification-box" class="notification-box hidden"></div>
 
         <!-- TAB 1: THE TRAIL -->
         <main id="tab-trail" class="tab-content active">
-            <!-- Winding Map Section -->
             <section class="map-container card">
                 <div class="map-parchment">
                     <div class="compass-rose">🧭</div>
                     <svg class="map-svg" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Winding Trail Path -->
-                        <path d="M 45,65 Q 110,35 155,75 T 235,110 T 175,170 T 310,185 T 355,90" 
-                              fill="none" stroke="#634727" stroke-width="5" stroke-dasharray="6,4" />
-                        <path id="trail-highlight" d="M 45,65 Q 110,35 155,75 T 235,110 T 175,170 T 310,185 T 355,90" 
-                              fill="none" stroke="#22521c" stroke-width="4" stroke-linecap="round" stroke-dasharray="0,1000" />
-                        
-                        <!-- Milestones / Landmarks -->
-                        <g class="map-landmark" id="lm-1" transform="translate(45,65)">
-                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
-                            <circle class="lm-dot" r="4" fill="#c9931a"/>
-                            <text y="-14" text-anchor="middle" class="map-label">Shire 🏡</text>
-                        </g>
-                        <g class="map-landmark" id="lm-2" transform="translate(130,55)">
-                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
-                            <circle class="lm-dot" r="4" fill="#c9931a"/>
-                            <text y="-14" text-anchor="middle" class="map-label">Bree 🍺</text>
-                        </g>
-                        <g class="map-landmark" id="lm-3" transform="translate(205,95)">
-                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
-                            <circle class="lm-dot" r="4" fill="#c9931a"/>
-                            <text y="-14" text-anchor="middle" class="map-label">Rivendell 🧝‍♂️</text>
-                        </g>
-                        <g class="map-landmark" id="lm-4" transform="translate(185,155)">
-                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
-                            <circle class="lm-dot" r="4" fill="#c9931a"/>
-                            <text y="18" text-anchor="middle" class="map-label">Moria ⚒️</text>
-                        </g>
-                        <g class="map-landmark" id="lm-5" transform="translate(260,175)">
-                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
-                            <circle class="lm-dot" r="4" fill="#c9931a"/>
-                            <text y="18" text-anchor="middle" class="map-label">Rohan 🐎</text>
-                        </g>
-                        <g class="map-landmark" id="lm-6" transform="translate(325,140)">
-                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
-                            <circle class="lm-dot" r="4" fill="#c9931a"/>
-                            <text y="-14" text-anchor="middle" class="map-label">Gondor 🏰</text>
-                        </g>
-                        <g class="map-landmark" id="lm-7" transform="translate(355,90)">
-                            <circle r="9" fill="#fff" stroke="#7a1208" stroke-width="2"/>
-                            <circle class="lm-dot" r="5" fill="#7a1208"/>
-                            <text y="-16" text-anchor="middle" class="map-label special">Mt Doom 🌋</text>
-                        </g>
-
-                        <!-- Avatar -->
-                        <g id="map-avatar-group">
-                            <text id="map-avatar" font-size="20" text-anchor="middle" y="6">🚶‍♂️</text>
-                        </g>
+                        <path d="M 45,65 Q 110,35 155,75 T 235,110 T 175,170 T 310,185 T 355,90" fill="none" stroke="#634727" stroke-width="5" stroke-dasharray="6,4" />
+                        <g class="map-landmark" id="lm-1" transform="translate(45,65)"><circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/><circle class="lm-dot" r="4" fill="#c9931a"/><text y="-14" text-anchor="middle" class="map-label">Shire 🏡</text></g>
+                        <g class="map-landmark" id="lm-2" transform="translate(130,55)"><circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/><circle class="lm-dot" r="4" fill="#c9931a"/><text y="-14" text-anchor="middle" class="map-label">Bree 🍺</text></g>
+                        <g class="map-landmark" id="lm-3" transform="translate(205,95)"><circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/><circle class="lm-dot" r="4" fill="#c9931a"/><text y="-14" text-anchor="middle" class="map-label">Rivendell 🧝‍♂️</text></g>
+                        <g class="map-landmark" id="lm-4" transform="translate(185,155)"><circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/><circle class="lm-dot" r="4" fill="#c9931a"/><text y="18" text-anchor="middle" class="map-label">Moria ⚒️</text></g>
+                        <g class="map-landmark" id="lm-5" transform="translate(260,175)"><circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/><circle class="lm-dot" r="4" fill="#c9931a"/><text y="18" text-anchor="middle" class="map-label">Rohan 🐎</text></g>
+                        <g class="map-landmark" id="lm-6" transform="translate(325,140)"><circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/><circle class="lm-dot" r="4" fill="#c9931a"/><text y="-14" text-anchor="middle" class="map-label">Gondor 🏰</text></g>
+                        <g class="map-landmark" id="lm-7" transform="translate(355,90)"><circle r="9" fill="#fff" stroke="#7a1208" stroke-width="2"/><circle class="lm-dot" r="5" fill="#7a1208"/><text y="-16" text-anchor="middle" class="map-label special">Mt Doom 🌋</text></g>
+                        <g id="map-avatar-group"><text id="map-avatar" font-size="20" text-anchor="middle" y="6">🚶‍♂️</text></g>
                     </svg>
                     
-                    <!-- Progress Stats Overlay -->
                     <div class="map-status-overlay">
                         <div class="quest-status-top">
                             <span id="quest-message">Marching safely. Pouch: 10/10 Coins</span>
@@ -109,7 +66,6 @@
                 </div>
             </section>
 
-            <!-- Quick Log Expense Card -->
             <section class="card log-section" id="log-card">
                 <h3 class="card-title">📜 Log Daily Provisions</h3>
                 <div class="log-form">
@@ -123,7 +79,7 @@
                         </div>
                         <div class="input-group what-group">
                             <label for="spend-what">What for?</label>
-                            <input type="text" id="spend-what" placeholder="e.g. Lunch at Inn, rations">
+                            <input type="text" id="spend-what" placeholder="e.g. Lunch, coffee">
                         </div>
                     </div>
                     <button id="add-spend-btn" class="action-btn">Add to Quest Log (-1 Coin 🪙)</button>
@@ -142,7 +98,6 @@
                     <h2 class="tavern-heading" id="tavern-title">🍻 The Prancing Pony</h2>
                     <p class="section-desc" id="tavern-desc">Roll 2 Dice at Bree for 10 Coins</p>
                 </div>
-
                 <div class="dice-arena">
                     <div class="table-surface">
                         <div class="dice-box">
@@ -152,10 +107,8 @@
                         </div>
                     </div>
                 </div>
-
                 <button id="roll-dice-btn" class="gold-btn">🎲 Roll Dice (Cost: 10 Coins)</button>
                 <div id="game-result" class="game-result-box hidden"></div>
-
                 <div class="odds-parchment">
                     <h4 class="odds-title">📜 Tavern Rules & Odds</h4>
                     <ul class="odds-list">
@@ -178,17 +131,15 @@
                     <button class="tab-btn" data-tier="epic">Epic (5%)</button>
                     <button class="tab-btn" data-tier="legendary">Legendary (Mt Doom)</button>
                 </div>
-
                 <div class="treat-list" id="treat-list"></div>
-
                 <div class="add-treat-box">
-                    <input type="text" id="new-treat-name" placeholder="Add custom treat (e.g. Pizza Night)...">
+                    <input type="text" id="new-treat-name" placeholder="Add custom treat...">
                     <button id="add-treat-btn">Add</button>
                 </div>
             </section>
         </main>
 
-        <!-- TAB 4: QUEST LEDGER (SETTINGS & LOG) -->
+        <!-- TAB 4: QUEST LEDGER -->
         <main id="tab-ledger" class="tab-content">
             <section class="card ledger-setup-card">
                 <h3 class="card-title">⚙️ Quest Settings</h3>
@@ -206,53 +157,28 @@
                     Daily Allowance: <strong id="daily-limit-display">£8.33</strong> • Spent this month: <strong id="month-spent-display">£0.00</strong>
                 </div>
             </section>
-
             <section class="card chronicle-card">
                 <h3 class="card-title">📜 Quest Ledger Chronicle</h3>
                 <div class="stats-grid">
-                    <div class="stat-box">
-                        <span class="stat-num" id="stat-days-camped">0</span>
-                        <span class="stat-label">Camps Made</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-num" id="stat-coins-earned">0</span>
-                        <span class="stat-label">Coins Saved</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-num" id="stat-ambushes">0</span>
-                        <span class="stat-label">Ambushes</span>
-                    </div>
+                    <div class="stat-box"><span class="stat-num" id="stat-days-camped">0</span><span class="stat-label">Camps</span></div>
+                    <div class="stat-box"><span class="stat-num" id="stat-coins-earned">0</span><span class="stat-label">Coins Saved</span></div>
+                    <div class="stat-box"><span class="stat-num" id="stat-ambushes">0</span><span class="stat-label">Ambushes</span></div>
                 </div>
-                <div class="ledger-history-list" id="ledger-history-list">
-                    <div class="empty-history">No entries recorded in the chronicle yet.</div>
-                </div>
+                <div class="ledger-history-list" id="ledger-history-list"></div>
             </section>
         </main>
 
-        <!-- BOTTOM NAVIGATION BAR (Boreen Style) -->
+        <!-- BOTTOM NAVIGATION BAR -->
         <nav class="bottom-nav">
-            <button class="nav-item active" data-tab="trail">
-                <span class="nav-icon">🗺️</span>
-                <span class="nav-label">The Trail</span>
-            </button>
-            <button class="nav-item" data-tab="tavern">
-                <span class="nav-icon">🍺</span>
-                <span class="nav-label">The Tavern</span>
-            </button>
-            <button class="nav-item" data-tab="vault">
-                <span class="nav-icon">🎁</span>
-                <span class="nav-label">Spoils</span>
-            </button>
-            <button class="nav-item" data-tab="ledger">
-                <span class="nav-icon">📜</span>
-                <span class="nav-label">Ledger</span>
-            </button>
+            <button class="nav-item active" data-tab="trail"><span class="nav-icon">🗺️</span><span class="nav-label">The Trail</span></button>
+            <button class="nav-item" data-tab="tavern"><span class="nav-icon">🍺</span><span class="nav-label">The Tavern</span></button>
+            <button class="nav-item" data-tab="vault"><span class="nav-icon">🎁</span><span class="nav-label">Spoils</span></button>
+            <button class="nav-item" data-tab="ledger"><span class="nav-icon">📜</span><span class="nav-label">Ledger</span></button>
         </nav>
 
-        <!-- Hidden Debug Test Controls -->
         <footer class="debug-footer">
-            <button id="force-next-day" class="tiny-btn">Test: Skip Day</button>
-            <button id="force-next-week" class="tiny-btn">Test: Skip Week</button>
+            <button id="force-next-day" class="tiny-btn">Skip Day</button>
+            <button id="force-next-week" class="tiny-btn">Skip Week</button>
         </footer>
     </div>
     <script src="app.js"></script>
