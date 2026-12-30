@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fellowship-v3';
+const CACHE_NAME = 'fellowship-v4-map';
 const ASSETS = [
     './',
     './index.html',
@@ -34,9 +34,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
     event.respondWith(
         caches.match(event.request).then((cachedResponse) => {
-            return cachedResponse || fetch(event.request).catch(() => {
-                return caches.match('./index.html');
-            });
+            return cachedResponse || fetch(event.request);
         })
     );
 });

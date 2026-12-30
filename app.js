@@ -1,3 +1,17 @@
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(registrations => {
+        for (let registration of registrations) {
+            registration.unregister(); // Force unregister old cached service worker
+        }
+    });
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js?v=4')
+            .then(reg => {
+                reg.update();
+                console.log('New Map SW Registered!');
+            });
+    });
+}
 // State Management
 let state = {
     monthlyBudget: parseFloat(localStorage.getItem('monthlyBudget')) || 250.00,
@@ -11,10 +25,10 @@ let state = {
     activeTab: 'trail',
     vaultTab: 'common',
     treats: JSON.parse(localStorage.getItem('treats')) || {
-        common: [{ id: 1, name: "☕ Fancy Tavern Coffee / Ale" }, { id: 2, name: "🍪 Shire Bakery Sweet" }],
-        rare: [{ id: 3, name: "🍕 Takeaway Pizza Night" }, { id: 4, name: "🎬 Cinema Ticket" }],
-        epic: [{ id: 5, name: "🎁 Treat of Choice (£25 value)" }],
-        legendary: [{ id: 6, name: "👑 Epic Celebration Feast / Big Wishlist Item" }]
+        common: [{ id: 1, name: "â˜• Fancy Tavern Coffee / Ale" }, { id: 2, name: "ðŸª Shire Bakery Sweet" }],
+        rare: [{ id: 3, name: "ðŸ• Takeaway Pizza Night" }, { id: 4, name: "ðŸŽ¬ Cinema Ticket" }],
+        epic: [{ id: 5, name: "ðŸŽ Treat of Choice (Â£25 value)" }],
+        legendary: [{ id: 6, name: "ðŸ‘‘ Epic Celebration Feast / Big Wishlist Item" }]
     },
     history: JSON.parse(localStorage.getItem('history')) || [],
     stats: JSON.parse(localStorage.getItem('stats')) || { camps: 0, banked: 0, ambushes: 0 }
@@ -25,10 +39,10 @@ function getDailyLimit() {
 }
 
 const weekThemes = {
-    1: { name: "The Shire ➔ Bree", tavern: "🍻 The Prancing Pony", desc: "Roll 2 Dice at Bree for 10 Coins" },
-    2: { name: "Bree ➔ Rivendell", tavern: "🏡 The Last Homely House", desc: "Roll 2 Dice at Rivendell for 10 Coins" },
-    3: { name: "Rivendell ➔ Moria", tavern: "⚒️ The Dwarrowdelf Tavern", desc: "Roll 2 Dice in Moria for 10 Coins" },
-    4: { name: "Moria ➔ Gondor / Mount Doom", tavern: "🔥 Mount Doom / Gondor", desc: "Month-End Grand Roll! (3 Dice, 30 Coins)" }
+    1: { name: "The Shire âž” Bree", tavern: "ðŸ» The Prancing Pony", desc: "Roll 2 Dice at Bree for 10 Coins" },
+    2: { name: "Bree âž” Rivendell", tavern: "ðŸ¡ The Last Homely House", desc: "Roll 2 Dice at Rivendell for 10 Coins" },
+    3: { name: "Rivendell âž” Moria", tavern: "âš’ï¸ The Dwarrowdelf Tavern", desc: "Roll 2 Dice in Moria for 10 Coins" },
+    4: { name: "Moria âž” Gondor / Mount Doom", tavern: "ðŸ”¥ Mount Doom / Gondor", desc: "Month-End Grand Roll! (3 Dice, 30 Coins)" }
 };
 
 // Landmarks coords on map SVG
@@ -96,15 +110,15 @@ function updateUI() {
     const dailyLimit = getDailyLimit();
 
     monthlyBudgetInput.value = state.monthlyBudget;
-    dailyLimitDisplay.innerText = `£${dailyLimit.toFixed(2)}`;
-    budgetTodayEl.innerText = `£${dailyLimit.toFixed(2)}`;
-    monthSpentDisplay.innerText = `£${state.monthSpent.toFixed(2)}`;
+    dailyLimitDisplay.innerText = `Â£${dailyLimit.toFixed(2)}`;
+    budgetTodayEl.innerText = `Â£${dailyLimit.toFixed(2)}`;
+    monthSpentDisplay.innerText = `Â£${state.monthSpent.toFixed(2)}`;
 
     dayNumEl.innerText = state.day;
     weekLabel.innerText = `Week ${state.week}`;
     bankedCoinsEl.innerText = state.bankedCoins;
-    spentTodayEl.innerText = `£${state.spentToday.toFixed(2)}`;
-    dailyCoinsBadge.innerText = `${state.dailyCoins} 🪙 in Pouch`;
+    spentTodayEl.innerText = `Â£${state.spentToday.toFixed(2)}`;
+    dailyCoinsBadge.innerText = `${state.dailyCoins} ðŸª™ in Pouch`;
 
     // Stats
     statDaysCamped.innerText = state.stats.camps || 0;
@@ -113,18 +127,18 @@ function updateUI() {
 
     // Week Theme
     const theme = weekThemes[state.week] || weekThemes[1];
-    locationBadge.innerText = `📍 ${theme.name}`;
+    locationBadge.innerText = `ðŸ“ ${theme.name}`;
     
     // Tavern tab dynamic updates
     if (state.week === 4 && state.day === 7) {
-        tavernTitle.innerText = "🌋 Mount Doom (Month-End Game)";
+        tavernTitle.innerText = "ðŸŒ‹ Mount Doom (Month-End Game)";
         tavernDesc.innerText = "The Final Quest! Spend 30 Coins for 3 Dice Month-End Roll.";
-        rollDiceBtn.innerText = "🎲 Roll at Mount Doom (Cost: 30 Coins)";
+        rollDiceBtn.innerText = "ðŸŽ² Roll at Mount Doom (Cost: 30 Coins)";
         die3.classList.remove('hidden');
     } else {
         tavernTitle.innerText = theme.tavern;
         tavernDesc.innerText = theme.desc;
-        rollDiceBtn.innerText = `🎲 Roll Dice (Cost: 10 Coins)`;
+        rollDiceBtn.innerText = `ðŸŽ² Roll Dice (Cost: 10 Coins)`;
         die3.classList.add('hidden');
     }
 
@@ -136,8 +150,8 @@ function updateUI() {
     // Ambush / Safe Status
     if (state.isAmbushed) {
         progressFill.style.backgroundColor = "var(--crimson)";
-        questMessage.innerHTML = `⚠️ Orc Ambush! Budget broken. Daily coins lost!`;
-        dailyCoinsBadge.innerText = "0 🪙 (Ambushed)";
+        questMessage.innerHTML = `âš ï¸ Orc Ambush! Budget broken. Daily coins lost!`;
+        dailyCoinsBadge.innerText = "0 ðŸª™ (Ambushed)";
         logCard.style.borderColor = "var(--crimson)";
     } else {
         progressFill.style.backgroundColor = "var(--forest-green)";
@@ -193,7 +207,7 @@ setBudgetBtn.addEventListener('click', () => {
         state.monthlyBudget = val;
         saveState();
         updateUI();
-        showNotification(`Monthly budget set to £${val}. Daily allowance is £${getDailyLimit().toFixed(2)}.`, "camp");
+        showNotification(`Monthly budget set to Â£${val}. Daily allowance is Â£${getDailyLimit().toFixed(2)}.`, "camp");
     }
 });
 
@@ -219,7 +233,7 @@ document.getElementById('add-spend-btn').addEventListener('click', () => {
     if (state.isAmbushed) {
         state.spentToday += cost;
         state.monthSpent += cost;
-        showNotification(`Logged £${cost.toFixed(2)} (${what}). Day is already ambushed.`, "ambush");
+        showNotification(`Logged Â£${cost.toFixed(2)} (${what}). Day is already ambushed.`, "ambush");
     } else {
         state.spentToday += cost;
         state.monthSpent += cost;
@@ -229,16 +243,16 @@ document.getElementById('add-spend-btn').addEventListener('click', () => {
             state.isAmbushed = true;
             state.dailyCoins = 0;
             state.stats.ambushes = (state.stats.ambushes || 0) + 1;
-            showNotification(`⚠️ ORC AMBUSH! Spent £${cost.toFixed(2)} on "${what}". Total £${state.spentToday.toFixed(2)} exceeds £${dailyLimit.toFixed(2)}! All coins lost today.`, "ambush");
+            showNotification(`âš ï¸ ORC AMBUSH! Spent Â£${cost.toFixed(2)} on "${what}". Total Â£${state.spentToday.toFixed(2)} exceeds Â£${dailyLimit.toFixed(2)}! All coins lost today.`, "ambush");
         } else {
-            showNotification(`Spent £${cost.toFixed(2)} on "${what}". 1 Coin lost. Remaining: £${(dailyLimit - state.spentToday).toFixed(2)}.`, "spent");
+            showNotification(`Spent Â£${cost.toFixed(2)} on "${what}". 1 Coin lost. Remaining: Â£${(dailyLimit - state.spentToday).toFixed(2)}.`, "spent");
         }
     }
 
     // Add to history
     state.history.unshift({
         type: 'spend',
-        text: `Spent £${cost.toFixed(2)}: ${what}`,
+        text: `Spent Â£${cost.toFixed(2)}: ${what}`,
         date: new Date().toLocaleDateString()
     });
     if (state.history.length > 20) state.history.pop();
@@ -252,14 +266,14 @@ document.getElementById('add-spend-btn').addEventListener('click', () => {
 document.getElementById('make-camp-btn').addEventListener('click', () => {
     if (state.isAmbushed) {
         alert("Making Camp after an Ambush. Rest up, clean slate tomorrow!");
-        state.history.unshift({ type: 'camp', text: `🏕️ Camped at Day ${state.day} after Orc Ambush (0 Coins banked)`, date: new Date().toLocaleDateString() });
+        state.history.unshift({ type: 'camp', text: `ðŸ•ï¸ Camped at Day ${state.day} after Orc Ambush (0 Coins banked)`, date: new Date().toLocaleDateString() });
     } else {
         const banked = state.dailyCoins;
         state.bankedCoins += banked;
         state.stats.camps = (state.stats.camps || 0) + 1;
         state.stats.banked = (state.stats.banked || 0) + banked;
-        alert(`🏕️ Camp Secured! You safely banked ${banked} Silver Coins to your chest!`);
-        state.history.unshift({ type: 'camp', text: `🏕️ Secured Camp: Banked +${banked} Coins`, date: new Date().toLocaleDateString() });
+        alert(`ðŸ•ï¸ Camp Secured! You safely banked ${banked} Silver Coins to your chest!`);
+        state.history.unshift({ type: 'camp', text: `ðŸ•ï¸ Secured Camp: Banked +${banked} Coins`, date: new Date().toLocaleDateString() });
     }
 
     state.day = state.day >= 7 ? 1 : state.day + 1;
@@ -269,7 +283,7 @@ document.getElementById('make-camp-btn').addEventListener('click', () => {
 
     if (state.day === 1) {
         state.week = state.week >= 4 ? 1 : state.week + 1;
-        alert(`🌍 Week Complete! Moving to Week ${state.week}: ${weekThemes[state.week].name}!`);
+        alert(`ðŸŒ Week Complete! Moving to Week ${state.week}: ${weekThemes[state.week].name}!`);
         if (state.week === 1) state.monthSpent = 0;
     }
 
@@ -278,7 +292,7 @@ document.getElementById('make-camp-btn').addEventListener('click', () => {
 });
 
 document.getElementById('undo-btn').addEventListener('click', () => {
-    if (confirm("Reset today's spending to £0?")) {
+    if (confirm("Reset today's spending to Â£0?")) {
         state.monthSpent = Math.max(0, state.monthSpent - state.spentToday);
         state.spentToday = 0;
         state.dailyCoins = 10;
@@ -298,13 +312,13 @@ rollDiceBtn.addEventListener('click', () => {
     }
 
     if (isMountDoom && state.monthSpent > state.monthlyBudget) {
-        alert("⚠️ You exceeded your monthly budget! Mount Doom is closed to overspenders.");
+        alert("âš ï¸ You exceeded your monthly budget! Mount Doom is closed to overspenders.");
         return;
     }
 
     state.bankedCoins -= cost;
     gameResult.classList.remove('hidden');
-    gameResult.innerHTML = "🎲 Rolling dice across the tavern floor...";
+    gameResult.innerHTML = "ðŸŽ² Rolling dice across the tavern floor...";
 
     // Shake animation
     die1.classList.add('rolling');
@@ -318,7 +332,7 @@ rollDiceBtn.addEventListener('click', () => {
 
         const d1 = Math.floor(Math.random() * 6) + 1;
         const d2 = Math.floor(Math.random() * 6) + 1;
-        const diceGlyphs = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+        const diceGlyphs = ["âš€", "âš", "âš‚", "âšƒ", "âš„", "âš…"];
 
         die1.innerText = diceGlyphs[d1 - 1];
         die2.innerText = diceGlyphs[d2 - 1];
@@ -331,13 +345,13 @@ rollDiceBtn.addEventListener('click', () => {
             const reward = matches.length > 0 ? matches[Math.floor(Math.random() * matches.length)].name : "Grand Reward of Choice!";
             
             gameResult.innerHTML = `
-                <div style="color: var(--ring-gold); font-weight: bold; font-size: 1.1rem;">🌋 MOUNT DOOM CONQUERED!</div>
+                <div style="color: var(--ring-gold); font-weight: bold; font-size: 1.1rem;">ðŸŒ‹ MOUNT DOOM CONQUERED!</div>
                 <div>Rolled: ${d1} + ${d2} + ${d3} = <strong>${total}</strong></div>
                 <div style="color: var(--forest-green); margin-top: 6px;">
-                    👑 You earned Legendary Spoils:<br>✨ <strong>${reward}</strong> ✨
+                    ðŸ‘‘ You earned Legendary Spoils:<br>âœ¨ <strong>${reward}</strong> âœ¨
                 </div>
             `;
-            state.history.unshift({ type: 'tavern', text: `🌋 Conquered Mount Doom! Won: ${reward}`, date: new Date().toLocaleDateString() });
+            state.history.unshift({ type: 'tavern', text: `ðŸŒ‹ Conquered Mount Doom! Won: ${reward}`, date: new Date().toLocaleDateString() });
         } else {
             const total = d1 + d2;
             let tier = "common";
@@ -352,10 +366,10 @@ rollDiceBtn.addEventListener('click', () => {
             gameResult.innerHTML = `
                 <div>Rolled: ${d1} + ${d2} = <strong>${total}</strong></div>
                 <div style="color: var(--forest-green); margin-top: 6px;">
-                    🎉 Won a <strong>${tier.toUpperCase()}</strong> Treat:<br>✨ <strong>${reward}</strong> ✨
+                    ðŸŽ‰ Won a <strong>${tier.toUpperCase()}</strong> Treat:<br>âœ¨ <strong>${reward}</strong> âœ¨
                 </div>
             `;
-            state.history.unshift({ type: 'tavern', text: `🎲 Tavern Roll: ${total} (${tier.toUpperCase()}) -> ${reward}`, date: new Date().toLocaleDateString() });
+            state.history.unshift({ type: 'tavern', text: `ðŸŽ² Tavern Roll: ${total} (${tier.toUpperCase()}) -> ${reward}`, date: new Date().toLocaleDateString() });
         }
         saveState();
         updateUI();
@@ -396,7 +410,7 @@ function renderTreats() {
     items.forEach(t => {
         const item = document.createElement('div');
         item.className = 'treat-item';
-        item.innerHTML = `<span>${t.name}</span><button class="delete-treat-btn" onclick="deleteTreat('${state.vaultTab}', ${t.id})">×</button>`;
+        item.innerHTML = `<span>${t.name}</span><button class="delete-treat-btn" onclick="deleteTreat('${state.vaultTab}', ${t.id})">Ã—</button>`;
         list.appendChild(item);
     });
 }
