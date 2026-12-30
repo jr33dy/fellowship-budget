@@ -11,110 +11,248 @@
 </head>
 <body>
     <div class="app-container">
+        <!-- Top Status Bar & Wax Seal -->
         <header class="quest-header">
-            <div class="header-left">
-                <span class="location-badge" id="location-badge">📍 The Shire</span>
-                <div class="day-tracker">Day <span id="day-num">1</span>/7 • <span id="week-label">Week 1</span></div>
+            <div class="seal-container">
+                <div class="wax-seal">💍</div>
             </div>
-            <div class="pouch-display">
-                <span id="pouch-title">🎒 Banked Chest:</span>
-                <span class="coin-total"><span id="banked-coins">0</span> 🪙</span>
+            <div class="header-content">
+                <h1 class="app-title">THE FELLOWSHIP BUDGET</h1>
+                <div class="header-meta">
+                    <span class="location-badge" id="location-badge">📍 The Shire ➔ Bree</span>
+                    <span class="day-tracker">Day <span id="day-num">1</span>/7 • <span id="week-label">Week 1</span></span>
+                </div>
+            </div>
+            <div class="treasury-purse">
+                <div class="purse-icon">🎒</div>
+                <div class="purse-text">
+                    <span class="purse-label">Banked Chest</span>
+                    <span class="purse-amount"><span id="banked-coins">0</span> 🪙</span>
+                </div>
             </div>
         </header>
 
-        <section class="card budget-setup-card">
-            <div class="setup-row">
-                <div class="setup-input-group">
-                    <label for="monthly-budget-input">Monthly Budget:</label>
-                    <div class="budget-input-wrapper">
-                        <span>£</span>
-                        <input type="number" id="monthly-budget-input" value="250" step="10" inputmode="numeric">
-                    </div>
-                </div>
-                <button id="set-budget-btn" class="tiny-gold-btn">Set & Split</button>
-            </div>
-            <div class="budget-summary-banner">
-                Daily Limit: <strong id="daily-limit-display">£8.33</strong> (<span id="days-count">30</span> days) • Spent: <strong id="month-spent-display">£0.00</strong>
-            </div>
-        </section>
-
-        <section class="journey-section">
-            <div class="map-road">
-                <div class="road-line"></div>
-                <div class="milestone-dots" id="milestone-dots"></div>
-                <div class="fellowship-avatar" id="avatar">🚶‍♂️</div>
-            </div>
-            <div class="quest-status">
-                <div class="quest-status-top">
-                    <span id="quest-message">Marching safely. Pouch: 10/10 Coins</span>
-                    <span class="daily-coins-badge" id="daily-coins-badge">10 🪙 in Pouch</span>
-                </div>
-                <div class="progress-bar-container">
-                    <div class="progress-bar" id="progress-fill" style="width: 100%;"></div>
-                </div>
-                <div class="allowance-label">
-                    <span>Spent Today: <strong id="spent-today">£0.00</strong></span>
-                    <span>Daily Limit: <strong id="budget-today">£8.33</strong></span>
-                </div>
-            </div>
-        </section>
-
+        <!-- Notification Banner -->
         <div id="notification-box" class="notification-box hidden"></div>
 
-        <section class="card log-section" id="log-card">
-            <h3 class="card-title">📜 Log Daily Expense</h3>
-            <div class="log-form">
-                <div class="input-group">
-                    <label for="spend-cost">How much? (£)</label>
-                    <input type="number" id="spend-cost" placeholder="0.00" step="0.01" inputmode="decimal">
-                </div>
-                <div class="input-group">
-                    <label for="spend-what">What for?</label>
-                    <input type="text" id="spend-what" placeholder="e.g. Coffee, lunch">
-                </div>
-                <button id="add-spend-btn" class="action-btn">Log Spend (-1 Coin 🪙)</button>
-            </div>
-            <div class="day-action-row">
-                <button id="make-camp-btn" class="camp-btn">🏕️ Make Camp & Bank Coins</button>
-                <button id="undo-btn" class="text-btn">Reset Today's Spend</button>
-            </div>
-        </section>
+        <!-- TAB 1: THE TRAIL -->
+        <main id="tab-trail" class="tab-content active">
+            <!-- Winding Map Section -->
+            <section class="map-container card">
+                <div class="map-parchment">
+                    <div class="compass-rose">🧭</div>
+                    <svg class="map-svg" viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Winding Trail Path -->
+                        <path d="M 45,65 Q 110,35 155,75 T 235,110 T 175,170 T 310,185 T 355,90" 
+                              fill="none" stroke="#634727" stroke-width="5" stroke-dasharray="6,4" />
+                        <path id="trail-highlight" d="M 45,65 Q 110,35 155,75 T 235,110 T 175,170 T 310,185 T 355,90" 
+                              fill="none" stroke="#22521c" stroke-width="4" stroke-linecap="round" stroke-dasharray="0,1000" />
+                        
+                        <!-- Milestones / Landmarks -->
+                        <g class="map-landmark" id="lm-1" transform="translate(45,65)">
+                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
+                            <circle class="lm-dot" r="4" fill="#c9931a"/>
+                            <text y="-14" text-anchor="middle" class="map-label">Shire 🏡</text>
+                        </g>
+                        <g class="map-landmark" id="lm-2" transform="translate(130,55)">
+                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
+                            <circle class="lm-dot" r="4" fill="#c9931a"/>
+                            <text y="-14" text-anchor="middle" class="map-label">Bree 🍺</text>
+                        </g>
+                        <g class="map-landmark" id="lm-3" transform="translate(205,95)">
+                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
+                            <circle class="lm-dot" r="4" fill="#c9931a"/>
+                            <text y="-14" text-anchor="middle" class="map-label">Rivendell 🧝‍♂️</text>
+                        </g>
+                        <g class="map-landmark" id="lm-4" transform="translate(185,155)">
+                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
+                            <circle class="lm-dot" r="4" fill="#c9931a"/>
+                            <text y="18" text-anchor="middle" class="map-label">Moria ⚒️</text>
+                        </g>
+                        <g class="map-landmark" id="lm-5" transform="translate(260,175)">
+                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
+                            <circle class="lm-dot" r="4" fill="#c9931a"/>
+                            <text y="18" text-anchor="middle" class="map-label">Rohan 🐎</text>
+                        </g>
+                        <g class="map-landmark" id="lm-6" transform="translate(325,140)">
+                            <circle r="8" fill="#fff" stroke="#3e240a" stroke-width="2"/>
+                            <circle class="lm-dot" r="4" fill="#c9931a"/>
+                            <text y="-14" text-anchor="middle" class="map-label">Gondor 🏰</text>
+                        </g>
+                        <g class="map-landmark" id="lm-7" transform="translate(355,90)">
+                            <circle r="9" fill="#fff" stroke="#7a1208" stroke-width="2"/>
+                            <circle class="lm-dot" r="5" fill="#7a1208"/>
+                            <text y="-16" text-anchor="middle" class="map-label special">Mt Doom 🌋</text>
+                        </g>
 
-        <section class="card tavern-section">
-            <h3 class="card-title" id="tavern-title">🍻 The Prancing Pony</h3>
-            <p class="section-desc" id="tavern-desc">Spend 10 Coins to Roll the Tavern Dice for a Treat!</p>
-            <div class="dice-box">
-                <div class="die" id="die-1">⚄</div>
-                <div class="die" id="die-2">⚂</div>
-                <div class="die hidden" id="die-3">⚀</div>
-            </div>
-            <div class="tavern-actions">
+                        <!-- Avatar -->
+                        <g id="map-avatar-group">
+                            <text id="map-avatar" font-size="20" text-anchor="middle" y="6">🚶‍♂️</text>
+                        </g>
+                    </svg>
+                    
+                    <!-- Progress Stats Overlay -->
+                    <div class="map-status-overlay">
+                        <div class="quest-status-top">
+                            <span id="quest-message">Marching safely. Pouch: 10/10 Coins</span>
+                            <span class="daily-coins-badge" id="daily-coins-badge">10 🪙 in Pouch</span>
+                        </div>
+                        <div class="footprint-progress-container">
+                            <div class="footprint-fill" id="progress-fill"></div>
+                            <div class="footprint-trail">🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾</div>
+                        </div>
+                        <div class="allowance-label">
+                            <span>Spent Today: <strong id="spent-today">£0.00</strong></span>
+                            <span>Daily Limit: <strong id="budget-today">£8.33</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Log Expense Card -->
+            <section class="card log-section" id="log-card">
+                <h3 class="card-title">📜 Log Daily Provisions</h3>
+                <div class="log-form">
+                    <div class="log-inputs-row">
+                        <div class="input-group cost-group">
+                            <label for="spend-cost">Cost (£)</label>
+                            <div class="cost-input-wrapper">
+                                <span class="currency-symbol">£</span>
+                                <input type="number" id="spend-cost" placeholder="0.00" step="0.01" inputmode="decimal">
+                            </div>
+                        </div>
+                        <div class="input-group what-group">
+                            <label for="spend-what">What for?</label>
+                            <input type="text" id="spend-what" placeholder="e.g. Lunch at Inn, rations">
+                        </div>
+                    </div>
+                    <button id="add-spend-btn" class="action-btn">Add to Quest Log (-1 Coin 🪙)</button>
+                </div>
+                <div class="day-action-row">
+                    <button id="make-camp-btn" class="camp-btn">🏕️ Make Camp & Bank Coins</button>
+                    <button id="undo-btn" class="text-btn">Reset Today's Spend</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 2: THE TAVERN -->
+        <main id="tab-tavern" class="tab-content">
+            <section class="card tavern-card">
+                <div class="tavern-header">
+                    <h2 class="tavern-heading" id="tavern-title">🍻 The Prancing Pony</h2>
+                    <p class="section-desc" id="tavern-desc">Roll 2 Dice at Bree for 10 Coins</p>
+                </div>
+
+                <div class="dice-arena">
+                    <div class="table-surface">
+                        <div class="dice-box">
+                            <div class="die" id="die-1">⚄</div>
+                            <div class="die" id="die-2">⚂</div>
+                            <div class="die hidden" id="die-3">⚀</div>
+                        </div>
+                    </div>
+                </div>
+
                 <button id="roll-dice-btn" class="gold-btn">🎲 Roll Dice (Cost: 10 Coins)</button>
-            </div>
-            <div id="game-result" class="game-result-box hidden"></div>
-        </section>
+                <div id="game-result" class="game-result-box hidden"></div>
 
-        <section class="card vault-section">
-            <h3 class="card-title">🎁 Spoils of the Quest (Treat Vault)</h3>
-            <div class="vault-tabs">
-                <button class="tab-btn active" data-tier="common">Common (~67%)</button>
-                <button class="tab-btn" data-tier="rare">Rare (~28%)</button>
-                <button class="tab-btn" data-tier="epic">Epic (~5%)</button>
-                <button class="tab-btn" data-tier="legendary">Legendary (Mt Doom)</button>
-            </div>
-            <div class="treat-list" id="treat-list"></div>
-            <div class="add-treat-box">
-                <input type="text" id="new-treat-name" placeholder="Add custom treat...">
-                <button id="add-treat-btn">Add Treat</button>
-            </div>
-        </section>
+                <div class="odds-parchment">
+                    <h4 class="odds-title">📜 Tavern Rules & Odds</h4>
+                    <ul class="odds-list">
+                        <li>🟢 <strong>Common (Rolls 5-9)</strong> ~67% chance</li>
+                        <li>🔵 <strong>Rare (Rolls 3, 4, 10, 11)</strong> ~28% chance</li>
+                        <li>🟣 <strong>Epic (Rolls 2, 12)</strong> ~5% jackpot</li>
+                        <li>🌋 <strong>Mt Doom Month-End</strong> Roll 3 Dice (30 Coins)</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
 
-        <footer class="app-footer">
-            <div id="week-nav-controls">
-                <button id="force-next-day" class="tiny-btn">Skip to Next Day</button>
-                <button id="force-next-week" class="tiny-btn">Next Week</button>
-            </div>
-            <div>The Fellowship Budget • Personal Quest</div>
+        <!-- TAB 3: SPOILS VAULT -->
+        <main id="tab-vault" class="tab-content">
+            <section class="card vault-section">
+                <h3 class="card-title">🎁 Spoils of the Quest (Treat Vault)</h3>
+                <div class="vault-tabs">
+                    <button class="tab-btn active" data-tier="common">Common (67%)</button>
+                    <button class="tab-btn" data-tier="rare">Rare (28%)</button>
+                    <button class="tab-btn" data-tier="epic">Epic (5%)</button>
+                    <button class="tab-btn" data-tier="legendary">Legendary (Mt Doom)</button>
+                </div>
+
+                <div class="treat-list" id="treat-list"></div>
+
+                <div class="add-treat-box">
+                    <input type="text" id="new-treat-name" placeholder="Add custom treat (e.g. Pizza Night)...">
+                    <button id="add-treat-btn">Add</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- TAB 4: QUEST LEDGER (SETTINGS & LOG) -->
+        <main id="tab-ledger" class="tab-content">
+            <section class="card ledger-setup-card">
+                <h3 class="card-title">⚙️ Quest Settings</h3>
+                <div class="setup-row">
+                    <div class="setup-input-group">
+                        <label for="monthly-budget-input">Monthly Budget:</label>
+                        <div class="budget-input-wrapper">
+                            <span>£</span>
+                            <input type="number" id="monthly-budget-input" value="250" step="10" inputmode="numeric">
+                        </div>
+                    </div>
+                    <button id="set-budget-btn" class="tiny-gold-btn">Set Budget</button>
+                </div>
+                <div class="budget-summary-banner">
+                    Daily Allowance: <strong id="daily-limit-display">£8.33</strong> • Spent this month: <strong id="month-spent-display">£0.00</strong>
+                </div>
+            </section>
+
+            <section class="card chronicle-card">
+                <h3 class="card-title">📜 Quest Ledger Chronicle</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <span class="stat-num" id="stat-days-camped">0</span>
+                        <span class="stat-label">Camps Made</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="stat-coins-earned">0</span>
+                        <span class="stat-label">Coins Saved</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-num" id="stat-ambushes">0</span>
+                        <span class="stat-label">Ambushes</span>
+                    </div>
+                </div>
+                <div class="ledger-history-list" id="ledger-history-list">
+                    <div class="empty-history">No entries recorded in the chronicle yet.</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- BOTTOM NAVIGATION BAR (Boreen Style) -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-tab="trail">
+                <span class="nav-icon">🗺️</span>
+                <span class="nav-label">The Trail</span>
+            </button>
+            <button class="nav-item" data-tab="tavern">
+                <span class="nav-icon">🍺</span>
+                <span class="nav-label">The Tavern</span>
+            </button>
+            <button class="nav-item" data-tab="vault">
+                <span class="nav-icon">🎁</span>
+                <span class="nav-label">Spoils</span>
+            </button>
+            <button class="nav-item" data-tab="ledger">
+                <span class="nav-icon">📜</span>
+                <span class="nav-label">Ledger</span>
+            </button>
+        </nav>
+
+        <!-- Hidden Debug Test Controls -->
+        <footer class="debug-footer">
+            <button id="force-next-day" class="tiny-btn">Test: Skip Day</button>
+            <button id="force-next-week" class="tiny-btn">Test: Skip Week</button>
         </footer>
     </div>
     <script src="app.js"></script>
